@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 style="text-align: center;">LOGIN PAGE</h1>
+    <form action="" id="formData">
+        <input type="text" id="username" placeholder="Enter username" required><br><br>
+        <input type="password" id="password" placeholder="Enter password" required><br><br>
+        <button>LOGIN</button>
+    </form>
+    <script>
+        const formData=document.getElementById("formData")
+
+        formData.addEventListener("submit",(e)=>{
+            e.preventDefault()
+            const username=document.getElementById("username").value
+            const password=document.getElementById("password").value
+
+            const storedUsername=localStorage.getItem("username")
+            const storedPassword=localStorage.getItem("password")
+
+            if(username===storedUsername && password===storedPassword){
+                localStorage.setItem("active","true")
+                window.location.assign("Dashboard.html")
+            }else{
+                alert("Invalid credentials")
+            }
+        })
+    </script>
+</body>
+</html>
